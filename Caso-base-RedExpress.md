@@ -1,23 +1,19 @@
-# 🏗️ Infraestructura RedExpress – Documento Técnico
- 
-*Versión final basada en el diagrama actualizado*
- 
----
+# Infraestructura RedExpress – Documento Técnico
  
 ## 1. Conjunto de Recursos Físicos y Virtuales
  
-### 🔹 Nube Pública (recursos virtuales)
+###  Nube Pública (recursos virtuales)
  
 - **API Gateway** — Punto de entrada para App móvil y Web.
-- **Load Balancer (L7)** — Distribuye tráfico hacia los módulos centrales.
+- **Load Balancer** — Distribuye tráfico hacia los módulos centrales.
 - **Prometheus** — Servicio de monitoreo de métricas técnicas (CPU, latencia, errores).
 - **Grafana** — Dashboards y alertas para operación y observabilidad.
  
 ---
  
-### 🔹 Centro de Operaciones (infraestructura física y lógica)
+###  Centro de Operaciones (infraestructura física y lógica)
  
-- **Servidor / Máquina virtual principal** que ejecuta:
+- **Servidor** que ejecuta:
   - Módulo de Procesamiento de Paquetes
   - Módulo de Rastreo
 - **Base de Datos Centralizada** — Repositorio único de estados, rutas, entregas, usuarios y paquetes.
@@ -25,7 +21,7 @@
  
 ---
  
-### 🔹 Regiones (infraestructura híbrida local)
+###  Regiones (infraestructura híbrida local)
  
 Cada región posee:
  
@@ -39,7 +35,7 @@ Cada región posee:
  
 ---
  
-### 🔹 Clientes (Borde / Edge)
+###  Clientes (Borde / Edge)
  
 - **App móvil** de mensajeros (Android/iOS)
 - **Aplicación Web** de usuarios/operaciones
@@ -61,7 +57,7 @@ Cada región posee:
  
 ## 3. Tipo de Despliegue
  
-### ✔️ Despliegue Híbrido
+### Despliegue Híbrido
  
 Incluye:
  
@@ -71,22 +67,16 @@ Incluye:
  
 ---
  
-## 4. Topología Básica (según tus opciones)
+## 4. Topología Básica
  
-### 🎯 Topología correcta: *Cliente + Servidor + Base de Datos*
+### *Cliente + Servidor + Base de Datos*
  
 Esto aplica porque:
  
 - **Cliente:** App y Web
 - **Servidor:** módulos centrales (Paquetes/Rastreo) + servidores regionales
 - **Base de Datos:** única BD centralizada
- 
-Tu infraestructura **no es monolítica**, **no es microservicios puros**, **no es serverless**, y aunque tiene múltiples nodos regionales, la lógica sigue un modelo clásico de:
- 
-> **Cliente → Servicios (Servidor) → BD Centralizada**
- 
-Por eso esta es la opción correcta.
- 
+  
 ---
  
 ## 5. Cómo esta infraestructura gestiona aspectos críticos
@@ -114,12 +104,12 @@ Por eso esta es la opción correcta.
  
 La infraestructura soporta picos gracias a:
  
-#### 🟦 Escalamiento horizontal en la nube
+####  Escalamiento horizontal en la nube
  
 - API Gateway gestiona grandes volúmenes de solicitudes.
 - Load Balancer reparte carga entre instancias escaladas de los módulos centrales.
  
-#### 🟩 Distribución geográfica
+####  Distribución geográfica
  
 Cada región maneja:
  
@@ -129,7 +119,7 @@ Cada región maneja:
  
 Esto evita saturar el centro operativo.
  
-#### 🟧 Separación funcional
+####  Separación funcional
  
 - **Módulo de Paquetes** (transaccional)
 - **Módulo de Rastreo** (alta frecuencia)
@@ -139,16 +129,15 @@ Permiten escalar cada servicio según su propia demanda.
 ---
  
 ### 5.3 Redundancia
- 
-En tu arquitectura, la redundancia se maneja así:
+
  
 - **API Gateway** → redundancia del proveedor cloud.
 - **Load Balancer** → siempre HA (alta disponibilidad).
 - **Regiones múltiples** → cada región opera de forma independiente.
  
-**Puntos a vigilar (pero válidos según el caso):**
+**Puntos a vigilar**
  
-- BD centralizada = **SPOF lógico** (debe tener replicación interna al motor).
+- BD centralizada = **SPOF lógico** ( no protege contra desastres a nivel de sitio).
 - VPN Hub = punto único de conexión hacia regiones.
  
 ---
@@ -178,8 +167,3 @@ La disponibilidad se logra mediante:
 6. Módulos regionales procesan y sincronizan con los módulos centrales
 7. Centros de distribución reportan al servidor regional
  
----
- 
-## ✔️ Documento final listo para tu wiki
- 
-Si quieres, también puedo generarte esta página en un **PPT resumen** o una **versión con diagramas Mermaid** para documentación.
