@@ -170,7 +170,7 @@ La disponibilidad se logra mediante:
 6. Módulos regionales procesan y sincronizan con los módulos centrales
 7. Centros de distribución reportan al servidor regional
 
-# 7. Bloque de Monitoring (Prometheus + Grafana)?
+# 7. Bloque de Monitoring (Prometheus + Grafana)
  
 Prometheus y Grafana recopilan métricas clave de rendimiento, disponibilidad, fallos y tráfico, usando líneas punteadas unidireccionales hacia cada recurso crítico.
  
