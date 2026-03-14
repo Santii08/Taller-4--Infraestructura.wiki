@@ -16,7 +16,10 @@ El sistema analizado no es un sistema tecnológico centralizado, sino un **proce
 ---
  
 ## 2. Mapa de Infraestructura Tecnológica
+
+<img width="1783" height="1010" alt="image" src="https://github.com/user-attachments/assets/44068064-9859-4ca3-a0d4-276e9f75df09" />
  
+
 ### 2.1 Componentes identificados
  
 El sistema se compone de cuatro zonas funcionales con los siguientes componentes tecnológicos:
