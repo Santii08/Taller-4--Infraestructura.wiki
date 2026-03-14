@@ -213,11 +213,9 @@ Prometheus y Grafana recopilan métricas clave de rendimiento, disponibilidad, f
  
 # 8. Tabla de Problemas y Riesgos Detectados
  
-Estos son los problemas exactos que tu arquitectura —y el caso académico— deben diagnosticar:
- 
 | Riesgo / Problema | Descripción | Impacto | Mitigación recomendada |
-|---|---|---|---|
-| BD centralizada (SPOF lógico) | Toda la plataforma depende de un único origen de datos | Caída total si falla, lentitud bajo carga | Replicación, HA interna del motor, cachés regionales |
+BD centralizada (SPOF lógico / sin protección ante desastres de sitio) | La arquitectura exige una única base de datos centralizada. Aunque puede tener HA dentro del mismo clúster, no protege contra la caída total del centro de operaciones (incendio, corte eléctrico, desastre físico). | Interrupción total del servicio si el sitio físico falla. Pérdida temporal de datos, latencias altas en picos, riesgo operativo crítico en temporadas como Navidad. | Replica síncrona o asíncrona en otro sitio, réplica caliente, DRP, failover cross‑region, lectura regional (read replicas).
+|
 | VPN Hub como cuello de botella | Todo tráfico región↔centro pasa por un único punto | Afecta rastreo, rutas y sincronización | Redundancia del túnel, balanceo múltiple, monitoreo |
 | Sobrecarga del Módulo de Rastreo en picos | Rastreo tiene mucha más frecuencia que paquetes | Latencia en actualizaciones en tiempo real | Escalamiento horizontal detrás del LB |
 | Saturación en API Gateway o LB | Picos de Navidad pueden sobrecargar entrada | Caída o lentitud general | Autoescalado, pruebas de carga |
