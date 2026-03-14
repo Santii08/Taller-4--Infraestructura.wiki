@@ -211,9 +211,8 @@ Prometheus y Grafana recopilan métricas clave de rendimiento, disponibilidad, f
  
 ---
  
-# 8. ⚠️ Tabla de Problemas y Riesgos Detectados
+# 8. Tabla de Problemas y Riesgos Detectados
 
-Estos son los problemas exactos que tu arquitectura —y el caso académico— deben diagnosticar:
 
 | Riesgo / Problema | Descripción | Impacto | Mitigación recomendada |
 |---|---|---|---|
