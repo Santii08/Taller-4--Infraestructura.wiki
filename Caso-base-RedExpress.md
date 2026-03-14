@@ -169,4 +169,59 @@ La disponibilidad se logra mediante:
 5. Regiones envían datos por **VPN site‑to‑site**
 6. Módulos regionales procesan y sincronizan con los módulos centrales
 7. Centros de distribución reportan al servidor regional
+
+# 7. 🔎 ¿Qué monitorea el bloque de Monitoring (Prometheus + Grafana)?
+ 
+Prometheus y Grafana recopilan métricas clave de rendimiento, disponibilidad, fallos y tráfico, usando líneas punteadas unidireccionales hacia cada recurso crítico.
+ 
+---
+ 
+## 7.1 Componentes monitoreados
+ 
+> Todos aparecen en el diagrama con punta punteada.
+ 
+| Componente | ¿Qué se monitorea? |
+|---|---|
+| API Gateway | Latencia de entrada, intentos fallidos, throughput, errores 4xx/5xx |
+| Load Balancer | Distribución de carga, latencia L7, saturación, errores de backend |
+| Módulo de Paquetes (central) | Latencia por operación, colas, errores lógicos |
+| Módulo de Rastreo (central) | Frecuencia de eventos, retrasos de ingesta, fallos |
+| BD Centralizada | Tiempo de consulta, locks, IOPS, saturación |
+| VPN Hub | Latencia por túnel, pérdida de paquetes, desconexiones |
+| Servidores Regionales | CPU/RAM, tiempo de respuesta de módulos locales |
+| Centros de Distribución | Frecuencia y retraso de eventos (si exponen métricas) |
+ 
+---
+ 
+## 7.2 Tipos de métricas recolectadas
+ 
+- **Rendimiento:** p95/p99, throughput, tiempo de consulta
+- **Disponibilidad:** health checks, tiempo de actividad
+- **Errores:** 4xx, 5xx, timeouts
+- **Infraestructura:** CPU, RAM, I/O, saturación de red
+- **VPN:** latencia por túnel, pérdida de paquetes
+- **Aplicación:** eventos de rastreo por segundo, cargas por región
+ 
+**Alertas configuradas en Grafana:**
+ 
+- Caída de VPN
+- Latencia anormal en BD
+- Cola de eventos en rastreo
+- Saturación del LB
+ 
+---
+ 
+# 8. ⚠️ Tabla de Problemas y Riesgos Detectados
+ 
+Estos son los problemas exactos que tu arquitectura —y el caso académico— deben diagnosticar:
+ 
+| Riesgo / Problema | Descripción | Impacto | Mitigación recomendada |
+|---|---|---|---|
+| BD centralizada (SPOF lógico) | Toda la plataforma depende de un único origen de datos | Caída total si falla, lentitud bajo carga | Replicación, HA interna del motor, cachés regionales |
+| VPN Hub como cuello de botella | Todo tráfico región↔centro pasa por un único punto | Afecta rastreo, rutas y sincronización | Redundancia del túnel, balanceo múltiple, monitoreo |
+| Sobrecarga del Módulo de Rastreo en picos | Rastreo tiene mucha más frecuencia que paquetes | Latencia en actualizaciones en tiempo real | Escalamiento horizontal detrás del LB |
+| Saturación en API Gateway o LB | Picos de Navidad pueden sobrecargar entrada | Caída o lentitud general | Autoescalado, pruebas de carga |
+| Dependencia fuerte de la BD para cada operación | Todos los módulos requieren lectura/escritura | Tiempos altos en picos | Cacheo, colas, optimización de queries |
+| Latencia interregional | VPN afecta sincronización desde regiones lejanas | Desalineación de estados, retraso de eventos | Procesamiento regional (ya implementado), buffers |
+| Centros de distribución sin redundancia operativa | Si un CD falla, región opera con retrasos | Operación manual, backlog | Monitoreo CD↔servidor regional |
  
