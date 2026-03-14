@@ -170,7 +170,7 @@ La disponibilidad se logra mediante:
 6. Módulos regionales procesan y sincronizan con los módulos centrales
 7. Centros de distribución reportan al servidor regional
 
-# 7. 🔎 ¿Qué monitorea el bloque de Monitoring (Prometheus + Grafana)?
+# 7. Bloque de Monitoring (Prometheus + Grafana)?
  
 Prometheus y Grafana recopilan métricas clave de rendimiento, disponibilidad, fallos y tráfico, usando líneas punteadas unidireccionales hacia cada recurso crítico.
  
@@ -183,7 +183,7 @@ Prometheus y Grafana recopilan métricas clave de rendimiento, disponibilidad, f
 | Componente | ¿Qué se monitorea? |
 |---|---|
 | API Gateway | Latencia de entrada, intentos fallidos, throughput, errores 4xx/5xx |
-| Load Balancer | Distribución de carga, latencia L7, saturación, errores de backend |
+| Load Balancer | Distribución de carga, latencia, saturación, errores de backend |
 | Módulo de Paquetes (central) | Latencia por operación, colas, errores lógicos |
 | Módulo de Rastreo (central) | Frecuencia de eventos, retrasos de ingesta, fallos |
 | BD Centralizada | Tiempo de consulta, locks, IOPS, saturación |
@@ -198,7 +198,7 @@ Prometheus y Grafana recopilan métricas clave de rendimiento, disponibilidad, f
 - **Rendimiento:** p95/p99, throughput, tiempo de consulta
 - **Disponibilidad:** health checks, tiempo de actividad
 - **Errores:** 4xx, 5xx, timeouts
-- **Infraestructura:** CPU, RAM, I/O, saturación de red
+- **Infraestructura:** CPU, RAM,saturación de red
 - **VPN:** latencia por túnel, pérdida de paquetes
 - **Aplicación:** eventos de rastreo por segundo, cargas por región
  
@@ -211,7 +211,7 @@ Prometheus y Grafana recopilan métricas clave de rendimiento, disponibilidad, f
  
 ---
  
-# 8. ⚠️ Tabla de Problemas y Riesgos Detectados
+# 8. Tabla de Problemas y Riesgos Detectados
  
 Estos son los problemas exactos que tu arquitectura —y el caso académico— deben diagnosticar:
  
