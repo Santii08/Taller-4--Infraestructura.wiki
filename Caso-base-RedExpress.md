@@ -1,3 +1,6 @@
+
+![Caso base de la infraestructura de RedExpress](https://github.com/user-attachments/assets/514c2994-f53a-4837-8eeb-da461222bca9)
+
 # Infraestructura RedExpress – Documento Técnico
  
 ## 1. Conjunto de Recursos Físicos y Virtuales
