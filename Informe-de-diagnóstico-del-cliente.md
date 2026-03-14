@@ -20,6 +20,7 @@ El sistema analizado no es un sistema tecnológico centralizado, sino un **proce
  
 ![Airbrush-IMAGE-ENHANCER-1773464188069-1773464188069](https://github.com/user-attachments/assets/98361e6e-5350-4f66-bdce-df4450fd3e56)
 
+anexo del link: https://miro.com/app/board/uXjVGxmCZCk=/?share_link_id=314256743289
 
 ### 2.1 Componentes identificados
  
