@@ -38,7 +38,7 @@ Cada región posee:
  
 ---
  
-###  Clientes (Borde / Edge)
+###  Clientes (Borde)
  
 - **App móvil** de mensajeros (Android/iOS)
 - **Aplicación Web** de usuarios/operaciones
@@ -94,7 +94,7 @@ Esto aplica porque:
 - **Flujo claro:** App → API → LB → Módulo de Rastreo → BD → App/Web
 - **VPN site‑to‑site optimizada:** el servidor regional envía lotes de datos o sincronización periódica.
  
-**Monitoreo de latencia:** Prometheus mide latencias **p95/p99** en:
+**Monitoreo de latencia:** Prometheus mide latencias en:
  
 - API Gateway
 - Load Balancer
