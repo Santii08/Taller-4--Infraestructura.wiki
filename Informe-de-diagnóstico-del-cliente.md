@@ -17,8 +17,9 @@ El sistema analizado no es un sistema tecnológico centralizado, sino un **proce
  
 ## 2. Mapa de Infraestructura Tecnológica
 
-<img width="1783" height="1010" alt="image" src="https://github.com/user-attachments/assets/44068064-9859-4ca3-a0d4-276e9f75df09" />
  
+![Airbrush-IMAGE-ENHANCER-1773464188069-1773464188069](https://github.com/user-attachments/assets/98361e6e-5350-4f66-bdce-df4450fd3e56)
+
 
 ### 2.1 Componentes identificados
  
