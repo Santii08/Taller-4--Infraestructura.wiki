@@ -18,6 +18,8 @@
  
 Este flujo fue seleccionado porque concentra la mayor superficie de ataque del sistema: es el punto de entrada de todos los actores, el nodo de control de la información académica y financiera, y el componente donde un fallo tiene consecuencias en cascada sobre toda la plataforma.
  
+[Caso .xlsx](https://github.com/user-attachments/files/26153760/Caso.xlsx)
+
 ---
  
 ##  Resumen de Amenazas Identificadas
