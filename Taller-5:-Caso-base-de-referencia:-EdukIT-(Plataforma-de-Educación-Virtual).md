@@ -3,13 +3,8 @@
 
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><h1>🔐 Análisis de Seguridad STRIDE — EdukIT</h1>
-<blockquote>
-<p><strong>Taller 5 — Evaluación de Seguridad con STRIDE</strong>
-Equipo: Daniel S. Ramírez · Juan P. Aponte · Julián A. Pedraza | Marzo 2026</p>
-</blockquote>
-<hr>
-<h2>📋 Contexto del Sistema</h2>
+
+<h2> Contexto del Sistema</h2>
 <p><strong>EdukIT</strong> es una plataforma de educación en línea que permite a estudiantes de América Latina acceder a cursos certificados, realizar evaluaciones, interactuar con docentes y gestionar pagos por suscripción.</p>
 
 Atributo | Detalle
