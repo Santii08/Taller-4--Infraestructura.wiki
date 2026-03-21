@@ -189,6 +189,7 @@ Todas las amenazas detectadas comparten una causa raíz común: **ausencia de co
 ---
 
 
-<img width="1537" height="577" alt="image" src="https://github.com/user-attachments/assets/ddecdcd3-d665-4f05-b27b-12da6826d0d8" />
+<img width="1621" height="640" alt="image" src="https://github.com/user-attachments/assets/d8151ecc-74c8-4d7d-ae0e-0be3caa8ace7" />
+
 
  
