@@ -187,4 +187,8 @@ Todas las amenazas detectadas comparten una causa raíz común: **ausencia de co
 | **Cumplimiento** | Alinear tratamiento de datos con Ley 1581/2012 y estándares PCI-DSS / ISO 27001 |
  
 ---
+
+
+<img width="1537" height="577" alt="image" src="https://github.com/user-attachments/assets/ddecdcd3-d665-4f05-b27b-12da6826d0d8" />
+
  
