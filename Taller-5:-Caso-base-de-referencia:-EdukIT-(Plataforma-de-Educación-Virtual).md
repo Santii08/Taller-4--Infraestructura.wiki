@@ -143,7 +143,7 @@ Este flujo fue seleccionado porque concentra la mayor superficie de ataque del s
  
 ---
  
-## 📈 Matriz de Priorización
+##  Matriz de Priorización
  
 > Ordenada por nivel de riesgo de mayor a menor.
  
