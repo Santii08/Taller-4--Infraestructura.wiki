@@ -187,6 +187,29 @@ Todas las amenazas detectadas comparten una causa raíz común: **ausencia de co
 | **Cumplimiento** | Alinear tratamiento de datos con Ley 1581/2012 y estándares PCI-DSS / ISO 27001 |
  
 ---
+---
+ 
+## Referencias
+ 
+Función Pública de Colombia. (2012). *Ley 1581 de 2012 — Protección de Datos Personales*. https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=49981
+ 
+International Organization for Standardization. (2022). *ISO/IEC 27001:2022 — Information security management systems*. https://www.iso.org/es/norma/27001
+ 
+Microsoft. (2025). *Microsoft Purview — Auditoría y cumplimiento en M365*. https://learn.microsoft.com/microsoft-365/compliance/microsoft-365-compliance-center
+ 
+Superintendencia de Industria y Comercio. (2025). *ABC del Proyecto de Ley de Protección de Datos Personales en Colombia*. https://sedeelectronica.sic.gov.co/noticias/abc-del-proyecto-de-ley-de-proteccion-de-datos-personales-en-colombia
+ 
+Superintendencia de Industria y Comercio. (2025). *Gobierno nacional impulsa reforma clave de la Ley 1581 de 2012*. https://sedeelectronica.sic.gov.co/noticias/gobierno-nacional-impulsa-reforma-clave-de-la-ley-de-proteccion-de-datos-personales-en-colombia
+ 
+ImpactoTIC. (2025). *Protección de datos en Colombia: Leyes y Tendencias*. https://impactotic.co/ciber-seguridad/proteccion-de-datos-en-colombia/
+ 
+InvGate. (2024). *ISO 27001: cómo implementar la norma de seguridad de la información*. https://blog.invgate.com/es/iso-27001
+ 
+Revista Simón Rodríguez. (2025). *Educación segura en la era digital: aprendizajes desde la ISO 27002:2022*. https://revistasimonrodriguez.org/index.php/simonrodriguez/article/view/219
+ 
+IDTY — Trust as a Service. (2025). *Mejores prácticas de seguridad de la información basado en la ISO 27001*. https://www.idty.com/es-la/mejores-practicas-de-seguridad-de-la-informacion-basado-en-la-iso-27001
+ 
+Anthropic. (2025). *Claude* (claude-sonnet-4-6) [Large language model]. https://claude.ai
 
 
 <img width="1621" height="640" alt="image" src="https://github.com/user-attachments/assets/d8151ecc-74c8-4d7d-ae0e-0be3caa8ace7" />
