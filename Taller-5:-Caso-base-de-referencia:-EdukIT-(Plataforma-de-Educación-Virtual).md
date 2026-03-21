@@ -1,24 +1,190 @@
-<img width="1555" height="578" alt="image" src="https://github.com/user-attachments/assets/23e8b49b-a33b-4d99-8361-2cb03a86f914" />
-
-
-<html>
-<body>
-
-<h2> Contexto del Sistema</h2>
-<p><strong>EdukIT</strong> es una plataforma de educación en línea que permite a estudiantes de América Latina acceder a cursos certificados, realizar evaluaciones, interactuar con docentes y gestionar pagos por suscripción.</p>
-
-Atributo | Detalle
--- | --
-Tipo de sistema | Plataforma SaaS de educación virtual
-Usuarios | Estudiantes, Docentes, Administradores
-Datos sensibles | Historial académico, datos personales, medios de pago, calificaciones
-Flujo crítico analizado | Autenticación de usuarios y acceso a cursos, calificaciones y panel de administración
-
-
-<hr>
-<blockquote>
-<p>📁 <strong>Repositorio del taller:</strong> Taller 5 — Evaluación de Seguridad con STRIDE
-👥 <strong>Equipo:</strong> Desarrollo de Reportes | Universidad de La Sabana · Marzo 2026</p>
-</blockquote></body></html><!--EndFragment-->
-</body>
-</html>
+ 
+##  Contexto del Sistema
+ 
+**EdukIT** es una plataforma de educación en línea que permite a estudiantes de América Latina acceder a cursos certificados, realizar evaluaciones, interactuar con docentes y gestionar pagos por suscripción.
+ 
+| Atributo | Detalle |
+|---|---|
+| **Tipo de sistema** | Plataforma SaaS de educación virtual |
+| **Usuarios** | Estudiantes, Docentes, Administradores |
+| **Datos sensibles** | Historial académico, datos personales, medios de pago, calificaciones |
+| **Flujo crítico analizado** | Autenticación de usuarios y acceso a cursos, calificaciones y panel de administración |
+ 
+---
+ 
+##  Flujo Crítico Seleccionado
+ 
+**Autenticación de Usuarios → Acceso a Cursos → Gestión de Calificaciones → Panel de Administración**
+ 
+Este flujo fue seleccionado porque concentra la mayor superficie de ataque del sistema: es el punto de entrada de todos los actores, el nodo de control de la información académica y financiera, y el componente donde un fallo tiene consecuencias en cascada sobre toda la plataforma.
+ 
+---
+ 
+##  Resumen de Amenazas Identificadas
+ 
+| ID | Componente | Tipo STRIDE | Probabilidad | Nivel de Riesgo | Estado |
+|:---:|---|:---:|:---:|:---:|:---:|
+| E1 | Sistema de Autenticación | Spoofing |  Alta |  Alto | Pendiente |
+| E2 | Módulo de Calificaciones | Tampering |  Alta |  Alto | Pendiente |
+| E3 | Registro de Actividad (Logs) | Repudiation |  Media |  Medio | En análisis |
+| E4 | API de Datos Personales y Pagos | Information Disclosure |  Alta |  Alto | En análisis |
+| E5 | Servidor de Aplicaciones | Denial of Service |  Alta |  Alto | Pendiente |
+| E6 | Panel de Administración | Elevation of Privilege |  Media |  Crítico | Pendiente |
+ 
+---
+ 
+##  Análisis Detallado por Amenaza
+ 
+### E1 — Spoofing: Sistema de Autenticación
+ 
+| Campo | Descripción |
+|---|---|
+| **Componente / Activo** | Sistema de Autenticación |
+| **Tipo STRIDE** | Spoofing |
+| **Descripción** | Un atacante suplanta la identidad de un estudiante o docente mediante credenciales robadas para acceder a la plataforma sin autorización. |
+| **Escenario de ataque** | Phishing dirigido a estudiantes o ataque de fuerza bruta contra el formulario de login sin bloqueo de intentos ni segundo factor de autenticación. |
+| **Impacto** | Acceso no autorizado a cursos de pago, historial académico y funciones de evaluación de otros usuarios. |
+| **Probabilidad** |  Alta |
+| **Nivel de riesgo** |  Alto |
+| **Controles existentes** | Autenticación con usuario y contraseña. Sin MFA activo. Sin CAPTCHA. |
+| **Mitigación recomendada** | Implementar MFA obligatorio (TOTP/SMS). Bloqueo tras 5 intentos fallidos. CAPTCHA en login. Monitoreo de IPs anómalas con alertas automáticas. |
+| **Responsable** | Equipo de Seguridad |
+| **Estado** | Pendiente |
+ 
+---
+ 
+### E2 — Tampering: Módulo de Calificaciones
+ 
+| Campo | Descripción |
+|---|---|
+| **Componente / Activo** | Módulo de Calificaciones |
+| **Tipo STRIDE** | Tampering |
+| **Descripción** | Un estudiante manipula parámetros de la petición HTTP para modificar sus propias notas o las de compañeros directamente en la base de datos. |
+| **Escenario de ataque** | Explotación de vulnerabilidad IDOR (Insecure Direct Object Reference) en el endpoint de actualización de calificaciones; el parámetro `studentId` no es validado contra el usuario en sesión. |
+| **Impacto** | Integridad académica comprometida. Emisión de certificados fraudulentos. Sanciones legales para la plataforma. |
+| **Probabilidad** |  Alta |
+| **Nivel de riesgo** |  Alto |
+| **Controles existentes** | Validación básica de entrada de datos en formularios front-end. |
+| **Mitigación recomendada** | Implementar RBAC estricto. Validar autorización server-side en cada operación. Logs de auditoría inmutables con firma digital para todos los cambios de calificaciones. |
+| **Responsable** | Equipo Backend |
+| **Estado** | Pendiente |
+ 
+---
+ 
+### E3 — Repudiation: Registro de Actividad (Logs)
+ 
+| Campo | Descripción |
+|---|---|
+| **Componente / Activo** | Registro de Actividad (Logs) |
+| **Tipo STRIDE** | Repudiation |
+| **Descripción** | Un docente niega haber publicado contenido inapropiado o modificado evaluaciones al no existir registros de auditoría confiables y verificables. |
+| **Escenario de ataque** | El sistema guarda logs básicos sin firma digital; el docente puede argumentar que los registros fueron alterados o que no reflejan sus acciones reales. |
+| **Impacto** | Disputas académicas irresolubles. Imposibilidad de realizar análisis forense ante incidentes. Riesgo legal para EdukIT. |
+| **Probabilidad** |  Media |
+| **Nivel de riesgo** |  Medio |
+| **Controles existentes** | Logs básicos en servidor sin firma digital ni centralización. |
+| **Mitigación recomendada** | Logs firmados digitalmente con timestamps certificados (RFC 3161). Auditoría centralizada en SIEM. Notificaciones automáticas por acciones clave (publicación de contenido, modificación de notas). |
+| **Responsable** | DevOps |
+| **Estado** | En análisis |
+ 
+---
+ 
+### E4 — Information Disclosure: API de Datos Personales y Pagos
+ 
+| Campo | Descripción |
+|---|---|
+| **Componente / Activo** | API de Datos Personales y Pagos |
+| **Tipo STRIDE** | Information Disclosure |
+| **Descripción** | Exposición de datos personales, historial académico y tokens de pago por APIs sin filtrado adecuado o cifrado insuficiente. |
+| **Escenario de ataque** | El endpoint devuelve el objeto completo del usuario incluyendo campos sensibles. Datos en reposo sin cifrado. Tráfico sin TLS en algunos endpoints internos. |
+| **Impacto** | Filtración de datos personales. Fraude financiero. Multas por incumplimiento de la Ley 1581 de 2012 (Habeas Data Colombia). Daño reputacional severo. |
+| **Probabilidad** |  Alta |
+| **Nivel de riesgo** |  Alto |
+| **Controles existentes** | Control básico de acceso. HTTPS parcialmente habilitado. |
+| **Mitigación recomendada** | HTTPS/TLS obligatorio en todos los endpoints. Cifrado AES-256 en reposo. Tokenización de datos de pago (PCI-DSS). Principio de mínimo privilegio en acceso a base de datos. |
+| **Responsable** | Arquitectura |
+| **Estado** | En análisis |
+ 
+---
+ 
+### E5 — Denial of Service: Servidor de Aplicaciones
+ 
+| Campo | Descripción |
+|---|---|
+| **Componente / Activo** | Servidor de Aplicaciones |
+| **Tipo STRIDE** | Denial of Service |
+| **Descripción** | Un atacante satura el servidor de EdukIT durante períodos de evaluaciones masivas, dejando la plataforma completamente inaccesible. |
+| **Escenario de ataque** | Ataque DDoS o flooding HTTP contra los endpoints de login y carga de cursos en horario pico de exámenes, cuando la concurrencia es máxima. |
+| **Impacto** | Plataforma inaccesible durante exámenes con límite de tiempo. Pérdida económica por suscripciones. Daño reputacional severo ante estudiantes y docentes. |
+| **Probabilidad** |  Alta |
+| **Nivel de riesgo** | Alto |
+| **Controles existentes** | Firewall básico. Rate limiting sin configuración robusta. |
+| **Mitigación recomendada** | CDN y balanceo de carga. Rate limiting granular por IP/usuario. WAF (Web Application Firewall). Autoscaling en nube. Plan de continuidad de negocio (BCP) y SLA definidos. |
+| **Responsable** | Infraestructura |
+| **Estado** | Pendiente |
+ 
+---
+ 
+### E6 — Elevation of Privilege: Panel de Administración
+ 
+| Campo | Descripción |
+|---|---|
+| **Componente / Activo** | Panel de Administración |
+| **Tipo STRIDE** | Elevation of Privilege |
+| **Descripción** | Un estudiante o docente explota una falla en la lógica de control de acceso para obtener permisos de administrador sobre toda la plataforma. |
+| **Escenario de ataque** | Manipulación del JWT (JSON Web Token) eliminando la verificación de firma o alterando el claim de rol; el servidor no re-valida el token en cada petición protegida. |
+| **Impacto** | Compromiso total del sistema. Acceso a pagos, certificados y datos de todos los usuarios. Posibilidad de borrado masivo de registros académicos. |
+| **Probabilidad** |  Media |
+| **Nivel de riesgo** |  Crítico |
+| **Controles existentes** | Roles básicos asignados sin validación robusta del token en cada petición. |
+| **Mitigación recomendada** | Validar firma JWT en servidor en cada request. Implementar RBAC con mínimo privilegio. Pruebas de penetración periódicas. Revisión exhaustiva del código de control de acceso. |
+| **Responsable** | Seguridad |
+| **Estado** | Pendiente |
+ 
+---
+ 
+## 📈 Matriz de Priorización
+ 
+> Ordenada por nivel de riesgo de mayor a menor.
+ 
+| Prioridad | ID | Componente | Amenaza | Riesgo | Acción | Plazo sugerido |
+|:---:|:---:|---|:---:|:---:|---|:---:|
+| **P1** | E6 | Panel de Administración | Elevation of Privilege |  Crítico | Validación JWT + RBAC en cada petición | < 1 semana |
+| **P1** | E1 | Sistema de Autenticación | Spoofing |  Alto | Implementar MFA + bloqueo de cuentas | < 2 semanas |
+| **P1** | E2 | Módulo de Calificaciones | Tampering |  Alto | Validación server-side + RBAC estricto | < 2 semanas |
+| **P1** | E4 | API de Datos y Pagos | Information Disclosure |  Alto | TLS + AES-256 + tokenización PCI-DSS | < 2 semanas |
+| **P1** | E5 | Servidor de Aplicaciones | Denial of Service |  Alto | CDN + WAF + autoscaling | < 2 semanas |
+| **P3** | E3 | Registro de Actividad | Repudiation |  Medio | Logs firmados + auditoría centralizada | 3 meses |
+ 
+---
+ 
+##  Análisis Crítico e Interpretación
+ 
+El análisis revela que EdukIT presenta una **superficie de ataque amplia y mal protegida** en sus componentes más críticos.
+ 
+La amenaza **E6 (Crítico)** — escalada de privilegios al panel de administración — es la más grave del sistema. La ausencia de validación de JWT en servidor significa que cualquier usuario con conocimientos básicos podría comprometer la totalidad de la plataforma. Debe resolverse de forma inmediata antes que cualquier otra medida, ya que su explotación haría inútiles todos los demás controles.
+ 
+La combinación de **autenticación débil (E1)** con la falta de cifrado adecuado en la API de datos y pagos **(E4)** representa el mayor riesgo regulatorio: una brecha de este tipo puede derivar en sanciones bajo la **Ley 1581 de 2012** de Colombia y bajo estándares internacionales como **PCI-DSS**, además de pérdida irreparable de confianza de los usuarios. La manipulación de calificaciones **(E2)** tiene impacto directo sobre la integridad académica del negocio, lo que puede suponer pérdida de acreditaciones institucionales para los programas que usen la plataforma.
+ 
+La amenaza de repudio **(E3)** tiene la menor prioridad operativa inmediata, sin embargo su ausencia hace imposible responder correctamente ante cualquier otro incidente de seguridad. Los **logs firmados** actúan como habilitador transversal: sin ellos, ningún análisis forense posterior es confiable.
+ 
+### Patrón estructural identificado
+ 
+Todas las amenazas detectadas comparten una causa raíz común: **ausencia de controles básicos de seguridad**, no deficiencias arquitectónicas complejas. Esto significa que la mayoría de los riesgos pueden mitigarse con configuraciones estándar de la industria (MFA, TLS, JWT con validación server-side, RBAC) sin necesidad de rediseñar el sistema. El costo de implementación es bajo comparado con el impacto potencial de una brecha.
+ 
+---
+ 
+##  Buenas Prácticas Aplicadas al Sector
+ 
+| Área | Práctica recomendada |
+|---|---|
+| **Gestión de identidad** | SSO centralizado + MFA obligatorio para roles con acceso a datos sensibles |
+| **Control de acceso** | RBAC estricto con principio de mínimo privilegio. Revisión periódica de permisos |
+| **Cifrado** | TLS en tránsito + AES-256 en reposo. Tokenización PCI-DSS para medios de pago |
+| **Auditoría** | Logs firmados digitalmente, no repudiables, con retención mínima de 1 año |
+| **Disponibilidad** | CDN + autoscaling + WAF + BCP documentado con SLA definidos |
+| **Pruebas** | Pentesting periódico + revisión de código de control de acceso en cada release |
+| **Cumplimiento** | Alinear tratamiento de datos con Ley 1581/2012 y estándares PCI-DSS / ISO 27001 |
+ 
+---
+ 
