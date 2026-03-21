@@ -17,6 +17,10 @@
 **Autenticación de Usuarios → Acceso a Cursos → Gestión de Calificaciones → Panel de Administración**
  
 Este flujo fue seleccionado porque concentra la mayor superficie de ataque del sistema: es el punto de entrada de todos los actores, el nodo de control de la información académica y financiera, y el componente donde un fallo tiene consecuencias en cascada sobre toda la plataforma.
+
+[Caso .xlsx](https://github.com/user-attachments/files/26153769/Caso.xlsx)
+
+
  
 [Caso .xlsx](https://github.com/user-attachments/files/26153760/Caso.xlsx)
 
@@ -214,7 +218,7 @@ IDTY — Trust as a Service. (2025). *Mejores prácticas de seguridad de la info
 Anthropic. (2025). *Claude* (claude-sonnet-4-6) [Large language model]. https://claude.ai
 
 
-<img width="1621" height="640" alt="image" src="https://github.com/user-attachments/assets/d8151ecc-74c8-4d7d-ae0e-0be3caa8ace7" />
+
 
 
 
