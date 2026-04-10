@@ -1,10 +1,39 @@
-##Contexto
+### Contexto
 Este documento registra el desarrollo del Taller 6 de la asignatura, cuyo objetivo es verificar los aspectos legales, normativos y de cumplimiento aplicables al sistema GobData, un portal estatal de trámites ciudadanos en línea. La evaluación se realiza mediante checklists basadas en marcos normativos reconocidos, identificando brechas y formulando recomendaciones priorizadas.
 
 
+| Atributo               | Detalle                                                                 |
+|------------------------|-------------------------------------------------------------------------|
+| Sistema                | GobData — Portal de Trámites Ciudadanos                                |
+| Tipo                   | Plataforma digital gubernamental                                       |
+| Servicios              | Gestión de documentos, certificados, peticiones, notificaciones        |
+| Entidades vinculadas   | Múltiples entidades públicas (salud, impuestos, registro civil)        |
+| Volumen                | Alto volumen de transacciones con datos sensibles                      |
 
 
+### Tipos de datos procesados
 
+* Datos de identidad: número de identificación, nombre, dirección, datos de contacto
+* Datos de salud: historial clínico, diagnósticos, registros médicos
+* Datos tributarios: declaraciones, estados de cuenta, obligaciones fiscales
+* Datos civiles: antecedentes, registros de nacimiento, matrimonio, defunción
+* Datos de autenticación: credenciales, tokens, certificados digitales
+* Trazabilidad: logs de acceso, historial de trámites, registros de auditoría
+
+| Normativa / Estándar                     | Alcance                                                                                                  |
+|------------------------------------------|----------------------------------------------------------------------------------------------------------|
+| Ley 1581 de 2012 — Habeas Data (Colombia) | Protección de datos personales, consentimiento, derechos del titular, responsabilidad del tratante      |
+| Decreto 1377 de 2013                     | Reglamentación de la Ley 1581; políticas de tratamiento, aviso de privacidad                            |
+| ISO/IEC 27001                            | Gestión de seguridad de la información; controles de acceso, auditoría, cifrado, gestión de incidentes |
+| Protección contra fugas de datos         | Controles técnicos y organizativos para prevenir exfiltración de datos personales                       |
+
+###  Referencias Normativas
+
+* Ley 1581 de 2012 — Régimen General de Protección de Datos Personales, Colombia
+* Decreto 1377 de 2013 — Por el cual se reglamenta parcialmente la Ley 1581 de 2012
+* ISO/IEC 27001:2022 — Information Security Management Systems — Requirements
+* NIST SP 800-88 Rev. 1 — Guidelines for Media Sanitization
+* Superintendencia de Industria y Comercio (SIC) — Guía para la implementación del principio de responsabilidad demostrada
 
 
 
