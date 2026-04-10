@@ -1,6 +1,7 @@
 ### Contexto
 Este documento registra el desarrollo del Taller 6 de la asignatura, cuyo objetivo es verificar los aspectos legales, normativos y de cumplimiento aplicables al sistema GobData, un portal estatal de trámites ciudadanos en línea. La evaluación se realiza mediante checklists basadas en marcos normativos reconocidos, identificando brechas y formulando recomendaciones priorizadas.
 
+### Descripción del Sistema
 
 | Atributo               | Detalle                                                                 |
 |------------------------|-------------------------------------------------------------------------|
@@ -19,6 +20,8 @@ Este documento registra el desarrollo del Taller 6 de la asignatura, cuyo objeti
 * Datos civiles: antecedentes, registros de nacimiento, matrimonio, defunción
 * Datos de autenticación: credenciales, tokens, certificados digitales
 * Trazabilidad: logs de acceso, historial de trámites, registros de auditoría
+
+### Normativas Evaluadas
 
 | Normativa / Estándar                     | Alcance                                                                                                  |
 |------------------------------------------|----------------------------------------------------------------------------------------------------------|
