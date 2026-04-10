@@ -52,8 +52,6 @@ Este documento registra el desarrollo del Taller 6 de la asignatura, cuyo objeti
 
 ### Referencias
 
-Anthropic. (2025). *Claude* (Claude Sonnet 4.6) [Modelo de lenguaje de gran escala]. https://claude.ai
-
 Anthropic. (2025). *About Claude*. https://www.anthropic.com
 
 Cancillería de Colombia. (2013). *Decreto 1377 de 2013 — Por el cual se reglamenta parcialmente la Ley 1581 de 2012*. https://www.cancilleria.gov.co/normograma/compilacion/docs/decreto_1377_2013.htm
@@ -70,6 +68,3 @@ International Organization for Standardization. (2022). *ISO/IEC 27001:2022 — 
 
 
 Secretaría Jurídica Distrital. (2012). *Ley 1581 de 2012 — Nivel nacional*. Alcaldía Mayor de Bogotá. https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=49981
-
-Sistema Único de Información Normativa. (2012). *Ley 1581 de 2012*. Ministerio de Justicia y del Derecho. https:/
-
