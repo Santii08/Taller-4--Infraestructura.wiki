@@ -38,6 +38,20 @@ Este documento registra el desarrollo del Taller 6 de la asignatura, cuyo objeti
 * NIST SP 800-88 Rev. 1 — Guidelines for Media Sanitization
 * Superintendencia de Industria y Comercio (SIC) — Guía para la implementación del principio de responsabilidad demostrada
 
+## Resumen Ejecutivo
 
+**Evaluación basada en Ley 1581 de 2012 (Habeas Data) e ISO/IEC 27001**
 
-[GobData_Checklist_Cumplimiento.xlsx](https://github.com/user-attachments/files/26637486/GobData_Checklist_Cumplimiento.xlsx)
+| Categoría                          | Cumple | Parcial | No Cumple |
+|-----------------------------------|--------|---------|-----------|
+| Consentimiento Informado          | 1      | 2       | 0         |
+| Control de Acceso y Roles         | 2      | 0       | 1         |
+| Seguridad de la Información       | 1      | 2       | 0         |
+| Auditoría y Trazabilidad          | 1      | 1       | 1         |
+| Retención y Eliminación           | 0      | 1       | 1         |
+| Protección de Datos Sensibles     | 0      | 1       | 1         |
+| Gestión de Incidentes             | 1      | 1       | 0         |
+| Derechos del Titular              | 1      | 0       | 0         |
+| Transferencia Internacional       | 0      | 1       | 0         |
+| **TOTAL**                         | **7**  | **9**   | **4**     |
+
