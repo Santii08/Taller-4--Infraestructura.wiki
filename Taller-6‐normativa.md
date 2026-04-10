@@ -30,13 +30,8 @@ Este documento registra el desarrollo del Taller 6 de la asignatura, cuyo objeti
 | ISO/IEC 27001                            | Gestión de seguridad de la información; controles de acceso, auditoría, cifrado, gestión de incidentes |
 | Protección contra fugas de datos         | Controles técnicos y organizativos para prevenir exfiltración de datos personales                       |
 
-###  Referencias Normativas
-
-* Ley 1581 de 2012 — Régimen General de Protección de Datos Personales, Colombia
-* Decreto 1377 de 2013 — Por el cual se reglamenta parcialmente la Ley 1581 de 2012
-* ISO/IEC 27001:2022 — Information Security Management Systems — Requirements
-* NIST SP 800-88 Rev. 1 — Guidelines for Media Sanitization
-* Superintendencia de Industria y Comercio (SIC) — Guía para la implementación del principio de responsabilidad demostrada
+### Plantilla de checklist de cumplimiento Y Análisis por brechas
+[GobData_Checklist_Cumplimiento.xlsx](https://github.com/user-attachments/files/26638551/GobData_Checklist_Cumplimiento.xlsx)
 
 ## Resumen Ejecutivo
 
