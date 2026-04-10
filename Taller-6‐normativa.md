@@ -33,7 +33,7 @@ Este documento registra el desarrollo del Taller 6 de la asignatura, cuyo objeti
 ### Plantilla de checklist de cumplimiento Y Análisis por brechas
 [GobData_Checklist_Cumplimiento.xlsx](https://github.com/user-attachments/files/26638551/GobData_Checklist_Cumplimiento.xlsx)
 
-## Resumen Ejecutivo
+### Resumen Ejecutivo
 
 **Evaluación basada en Ley 1581 de 2012 (Habeas Data) e ISO/IEC 27001**
 
@@ -49,4 +49,27 @@ Este documento registra el desarrollo del Taller 6 de la asignatura, cuyo objeti
 | Derechos del Titular              | 1      | 0       | 0         |
 | Transferencia Internacional       | 0      | 1       | 0         |
 | **TOTAL**                         | **7**  | **9**   | **4**     |
+
+### Referencias
+
+Anthropic. (2025). *Claude* (Claude Sonnet 4.6) [Modelo de lenguaje de gran escala]. https://claude.ai
+
+Anthropic. (2025). *About Claude*. https://www.anthropic.com
+
+Cancillería de Colombia. (2013). *Decreto 1377 de 2013 — Por el cual se reglamenta parcialmente la Ley 1581 de 2012*. https://www.cancilleria.gov.co/normograma/compilacion/docs/decreto_1377_2013.htm
+
+Congreso de la República de Colombia. (2012). *Ley 1581 de 2012: Por la cual se dictan disposiciones generales para la protección de datos personales*. Diario Oficial 48587. http://www.secretariasenado.gov.co/senado/basedoc/ley_1581_2012.html
+
+Departamento Administrativo de la Función Pública. (2012). *Ley 1581 de 2012 — Gestor Normativo*. https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=49981
+
+Departamento Administrativo de la Función Pública. (2013). *Decreto 1377 de 2013 — Gestor Normativo*. https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=53646
+
+International Electrotechnical Commission. (2022). *ISO/IEC 27001:2022 — Information security, cybersecurity and privacy protection: Information security management systems — Requirements*. https://webstore.iec.ch/en/publication/79694
+
+International Organization for Standardization. (2022). *ISO/IEC 27001:2022 — Information security management systems*. https://www.iso.org/standard/27001
+
+
+Secretaría Jurídica Distrital. (2012). *Ley 1581 de 2012 — Nivel nacional*. Alcaldía Mayor de Bogotá. https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=49981
+
+Sistema Único de Información Normativa. (2012). *Ley 1581 de 2012*. Ministerio de Justicia y del Derecho. https:/
 
