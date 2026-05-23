@@ -1,17 +1,15 @@
 # Taller 7: Integración de Vistas de Arquitectura
-## Sistema de Gestión de Encuestas Académicas — Universidad de La Sabana
+## FarmApp
  
 **Curso:** AREM — Arquitectura Empresarial  
 **Universidad:** Universidad de La Sabana  
-**Año:** 2025
- 
----
+**Año:** 2026
  
 ## 1. Introducción
  
 El presente documento integra todas las vistas arquitectónicas desarrolladas a lo largo del curso.
  
-Las cinco vistas integradas son: **Negocio, Información, Aplicaciones, Infraestructura y Seguridad**. Se identifican las vistas, se analizan y se clarifica su relación tanto para el cliente como en el escenario base de FarmApp.
+Las cinco vistas integradas son: **Negocio, Información, Aplicaciones, Infraestructura y Seguridad**. Se identifican las vistas, se analizan y se clarifica su relación para el escenario base de FarmApp.
  
 ---
  
