@@ -19,6 +19,7 @@ FarmApp es una cadena nacional de farmacias con e-commerce integrado a su red de
  
 ### 2.2 Vistas integradas de FarmApp
  
+<img width="1187" height="757" alt="image" src="https://github.com/user-attachments/assets/58a34506-bf69-41e8-b74a-c708658e5b41" />
 
 ### 2.3 Cómo se conectan las vistas en FarmApp
 #### tabla 1 (Contenido de cada capa)
