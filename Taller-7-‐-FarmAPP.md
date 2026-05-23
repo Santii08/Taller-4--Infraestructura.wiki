@@ -18,8 +18,8 @@ Las cinco vistas integradas son: **Negocio, Información, Aplicaciones, Infraest
 FarmApp es una cadena nacional de farmacias con e-commerce integrado a su red de puntos físicos. La plataforma permite a los clientes realizar pedidos de medicamentos, consultar disponibilidad, recibir recomendaciones personalizadas y hacer pagos digitales. Internamente se sincronizan sistemas como el POS, el CRM, el inventario y el sistema de logística de entrega.
  
 ### 2.2 Vistas integradas de FarmApp
- 
-<img width="1187" height="757" alt="image" src="https://github.com/user-attachments/assets/58a34506-bf69-41e8-b74a-c708658e5b41" />
+
+<img width="1557" height="1003" alt="Diagrama de arquitectura de OutSystems" src="https://github.com/user-attachments/assets/ab19d19d-a751-4a00-88c1-a7b4cb9023e8" />
 
 ### 2.3 Cómo se conectan las vistas en FarmApp
 #### tabla 1 (Contenido de cada capa)
