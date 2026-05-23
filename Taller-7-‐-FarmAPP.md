@@ -11,7 +11,6 @@ El presente documento integra todas las vistas arquitectónicas desarrolladas a 
  
 Las cinco vistas integradas son: **Negocio, Información, Aplicaciones, Infraestructura y Seguridad**. Se identifican las vistas, se analizan y se clarifica su relación para el escenario base de FarmApp.
  
----
  
 ## 2. Caso Base de Referencia: FarmApp
  
