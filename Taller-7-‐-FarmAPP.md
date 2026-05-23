@@ -19,7 +19,7 @@ FarmApp es una cadena nacional de farmacias con e-commerce integrado a su red de
  
 ### 2.2 Vistas integradas de FarmApp
 
-<img width="1557" height="1003" alt="Diagrama de arquitectura de OutSystems" src="https://github.com/user-attachments/assets/ab19d19d-a751-4a00-88c1-a7b4cb9023e8" />
+<img width="1677" height="931" alt="Diagrama de arquitectura de OutSystems (1)" src="https://github.com/user-attachments/assets/7e9905cc-c9d3-4319-b660-d3cb60f9132b" />
 
 ### 2.3 Cómo se conectan las vistas en FarmApp
 #### tabla 1 (Contenido de cada capa)
